@@ -1,0 +1,418 @@
+/* Page-specific styles */
+
+/* Home Page */
+.home-hero {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('../assets/room-bg.jpg');
+}
+
+.featured-rooms {
+    padding: var(--spacing-16) 0;
+    background-color: var(--color-white);
+}
+
+/* Rooms Page */
+.rooms-container {
+    padding: var(--spacing-8);
+    padding-top: calc(64px + var(--spacing-8)); /* Account for navbar height */
+}
+
+.room-grid {
+    margin-top: var(--spacing-8);
+}
+
+.room-card {
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.room-card:hover {
+    transform: translateY(-5px);
+}
+
+.room-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.room-info {
+    padding: var(--spacing-4);
+}
+
+/* Settings Page */
+.settings-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-8);
+    background: linear-gradient(to right, #f3e7f3, #fce7f0);
+    padding-top: calc(64px + var(--spacing-8)); /* Account for navbar height */
+}
+
+.settings-card {
+    background-color: var(--color-white);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    padding: var(--spacing-8);
+    max-width: 56rem;
+    width: 100%;
+    animation: slideUp 0.3s ease-out;
+}
+
+/* Sign In Page */
+.signin-container,
+.bg-room {
+    min-height: 100vh;
+    background-image: url('../assets/room-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-4);
+    padding-top: 64px; /* Account for navbar height */
+}
+
+.signin-form {
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    padding: var(--spacing-8);
+    border-radius: var(--radius-xl);
+    width: 100%;
+    max-width: 400px;
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Dashboard Page */
+.dashboard {
+    padding: var(--spacing-8);
+    padding-top: calc(64px + var(--spacing-8));
+    min-height: 100vh;
+    background: linear-gradient(to bottom right, #f0f9ff, #e0f2fe);
+}
+
+.dashboard h2 {
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--spacing-8);
+    color: var(--color-dark);
+}
+
+.dashboard-grid {
+    display: grid;
+    gap: var(--spacing-6);
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.dashboard-card {
+    background-color: var(--color-white);
+    padding: var(--spacing-6);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    transition: transform 0.2s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.dashboard-card h3 {
+    color: var(--color-dark);
+    margin-bottom: var(--spacing-4);
+    font-size: var(--font-size-lg);
+}
+
+.stat-card {
+    background-color: var(--color-white);
+    padding: var(--spacing-6);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+/* Feedback Page */
+.feedback {
+    padding: var(--spacing-8);
+    padding-top: calc(64px + var(--spacing-8));
+    min-height: 100vh;
+    background: linear-gradient(to bottom right, #f0f9ff, #e0f2fe);
+}
+
+.feedback h2 {
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--spacing-8);
+    color: var(--color-dark);
+}
+
+.form-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: var(--spacing-8);
+    background-color: var(--color-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    margin-bottom: var(--spacing-8);
+}
+
+.feedback-list {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.feedback-item {
+    background-color: var(--color-white);
+    padding: var(--spacing-6);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    margin-bottom: var(--spacing-4);
+}
+
+.feedback-item h4 {
+    color: var(--color-dark);
+    margin-bottom: var(--spacing-2);
+    font-size: var(--font-size-lg);
+}
+
+.feedback-form {
+    background-color: var(--color-white);
+    padding: var(--spacing-8);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Rooms Page */
+.rooms-container {
+    padding: var(--spacing-8);
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-top: calc(64px + var(--spacing-8));
+}
+
+.rooms-title {
+    font-size: var(--font-size-3xl);
+    color: var(--color-dark);
+    margin-bottom: var(--spacing-8);
+    text-align: center;
+}
+
+.rooms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: var(--spacing-6);
+}
+
+.room-card {
+    background-color: var(--color-white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition: transform 0.3s ease;
+}
+
+.room-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.room-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.room-info {
+    padding: var(--spacing-6);
+}
+
+.room-info h3 {
+    font-size: var(--font-size-xl);
+    color: var(--color-dark);
+    margin-bottom: var(--spacing-2);
+}
+
+.room-description {
+    color: var(--color-gray);
+    margin-bottom: var(--spacing-4);
+}
+
+.room-features {
+    display: flex;
+    gap: var(--spacing-4);
+    margin-bottom: var(--spacing-4);
+    color: var(--color-gray);
+    font-size: var(--font-size-sm);
+}
+
+.room-price {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-4);
+}
+
+.room-taxes {
+    font-size: var(--font-size-sm);
+    color: var(--color-gray);
+}
+
+.btn-book {
+    width: 100%;
+    padding: var(--spacing-3);
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    border: none;
+    border-radius: var(--radius-md);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-book:hover {
+    background-color: var(--color-primary-dark);
+    transform: translateY(-2px);
+}
+
+/* Offers Page */
+.offers-container {
+    padding: var(--spacing-8);
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-top: calc(64px + var(--spacing-8));
+    min-height: 100vh;
+    background: linear-gradient(to bottom right, #f0f9ff, #e0f2fe);
+}
+
+.offers-title {
+    font-size: var(--font-size-3xl);
+    color: var(--color-dark);
+    margin-bottom: var(--spacing-8);
+    text-align: center;
+}
+
+.offers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: var(--spacing-8);
+}
+
+.offer-card {
+    background-color: var(--color-white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.offer-card:hover {
+    transform: translateY(-5px);
+}
+
+.offer-badge {
+    position: absolute;
+    top: var(--spacing-4);
+    right: var(--spacing-4);
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    padding: var(--spacing-2) var(--spacing-4);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    z-index: 1;
+}
+
+.offer-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.offer-content {
+    padding: var(--spacing-6);
+}
+
+.offer-content h2 {
+    font-size: var(--font-size-xl);
+    color: var(--color-dark);
+    margin-bottom: var(--spacing-4);
+}
+
+.offer-price {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-4);
+    margin-bottom: var(--spacing-2);
+}
+
+.original-price {
+    color: var(--color-gray);
+    text-decoration: line-through;
+    font-size: var(--font-size-base);
+}
+
+.discounted-price {
+    color: var(--color-primary);
+    font-size: var(--font-size-xl);
+    font-weight: 600;
+}
+
+.offer-saving {
+    color: #16a34a;
+    font-weight: 500;
+    margin-bottom: var(--spacing-4);
+}
+
+.offer-expires,
+.offer-conditions,
+.offer-includes {
+    color: var(--color-gray);
+    font-size: var(--font-size-sm);
+    margin-bottom: var(--spacing-4);
+}
+
+.countdown {
+    color: var(--color-danger);
+    font-weight: 500;
+}
+
+.btn-book-now {
+    width: 100%;
+    padding: var(--spacing-3);
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    border: none;
+    border-radius: var(--radius-md);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-book-now:hover {
+    background-color: var(--color-primary-dark);
+    transform: translateY(-2px);
+}
+
+/* Room Details Page */
+.room-details {
+    padding: var(--spacing-8);
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: calc(64px + var(--spacing-8));
+}
+
+.room-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-4);
+    margin: var(--spacing-8) 0;
+}
+
+.room-description {
+    background-color: var(--color-white);
+    padding: var(--spacing-6);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    margin-top: var(--spacing-8);
+}

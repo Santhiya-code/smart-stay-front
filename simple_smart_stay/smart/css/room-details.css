@@ -1,0 +1,242 @@
+/* Room details page container */
+.room-details {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    min-height: calc(100vh - 80px); /* Accounting for navbar */
+    background: #f8fafc;
+}
+
+/* Room section styles */
+.room-section {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+    padding: 2rem;
+    transition: all 0.3s ease;
+}
+
+.room-section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Room image styles */
+.room-section .room-image {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin: 1.5rem 0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Header info styles */
+.room-header-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid #f1f5f9;
+}
+
+.room-main-info h1 {
+    font-size: 2.5rem;
+    color: #1e293b;
+    margin-bottom: 0.75rem;
+    font-weight: 700;
+}
+
+.room-location {
+    color: #64748b;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.room-location::before {
+    content: "📍";
+}
+
+.room-rating {
+    margin-top: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.stars {
+    color: #f59e0b;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+}
+
+.rating-text {
+    color: #475569;
+    font-weight: 500;
+}
+
+/* Price info styles */
+.room-price-info {
+    text-align: right;
+    background: #f8fafc;
+    padding: 1.5rem;
+    border-radius: 12px;
+    min-width: 250px;
+}
+
+.price {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+}
+
+.taxes {
+    font-size: 1rem;
+    color: #64748b;
+    font-weight: normal;
+}
+
+.book-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.book-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+/* Room content styles */
+.room-content {
+    margin-top: 2rem;
+}
+
+.room-details-section {
+    background: #f8fafc;
+    padding: 2rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+}
+
+.room-details-section h2 {
+    color: #1e293b;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.description {
+    color: #475569;
+    line-height: 1.7;
+    font-size: 1.1rem;
+}
+
+/* Amenities section */
+.amenities {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.amenity-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #475569;
+    font-size: 1.1rem;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .room-header-info {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .room-price-info {
+        width: 100%;
+        text-align: left;
+    }
+
+    .room-section .room-image {
+        height: 300px;
+    }
+
+    .room-main-info h1 {
+        font-size: 2rem;
+    }
+
+    .price {
+        font-size: 1.75rem;
+    }
+    
+    .room-details {
+        padding: 0 0.5rem;
+    }
+    
+    .room-section {
+        padding: 1rem;
+    }
+}
+
+.book-btn {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-top: 0.5rem;
+    transition: background-color 0.3s ease;
+}
+
+.book-btn:hover {
+    background-color: #2980b9;
+}
+
+.room-details-section {
+    margin-top: 1.5rem;
+}
+
+.room-details-section h2 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+}
+
+.description {
+    color: #34495e;
+    line-height: 1.6;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .room-header-info {
+        flex-direction: column;
+    }
+
+    .room-price-info {
+        text-align: left;
+        margin-top: 1rem;
+    }
+
+    .room-section .room-image {
+        height: 300px;
+    }
+}

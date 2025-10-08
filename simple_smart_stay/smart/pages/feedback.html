@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Stay - Feedback</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="../index.html" class="nav-brand">Smart Stay</a>
+        <div class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="offers.html">Offers</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="feedback.html" class="active">Feedback</a>
+            <a href="settings.html">Settings</a>
+            <a href="signin.html">Sign In</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="feedback">
+        <h2>Guest Feedback</h2>
+        <div class="form-container">
+            <h3>Leave Your Feedback</h3>
+            <form>
+                <div class="form-group">
+                    <label for="rating">Rating</label>
+                    <select id="rating" required>
+                        <option value="5">5 - Excellent</option>
+                        <option value="4">4 - Very Good</option>
+                        <option value="3">3 - Good</option>
+                        <option value="2">2 - Fair</option>
+                        <option value="1">1 - Poor</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="comment">Your Comments</label>
+                    <textarea id="comment" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn">Submit Feedback</button>
+            </form>
+        </div>
+
+        <div class="feedback-list">
+            <h3>Recent Feedback</h3>
+            <div class="feedback-item">
+                <h4>John Doe</h4>
+                <p>Rating: ⭐⭐⭐⭐⭐</p>
+                <p>Amazing stay! The room was perfect and the service was exceptional.</p>
+            </div>
+            <div class="feedback-item">
+                <h4>Jane Smith</h4>
+                <p>Rating: ⭐⭐⭐⭐</p>
+                <p>Very comfortable rooms and friendly staff. Will definitely come back!</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Offers - Smart Stay</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="../index.html" class="nav-brand">Smart Stay</a>
+        <div class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="offers.html" class="active">Offers</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="feedback.html">Feedback</a>
+            <a href="settings.html">Settings</a>
+            <a href="signin.html">Sign In</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="offers-container">
+            <h1 class="offers-title">Special Offers</h1>
+            <div class="offers-grid">
+                <div class="offer-card flash-deal">
+                    <div class="offer-badge">Flash Deal</div>
+                    <img src="../assets/luxury room.jpg" alt="Luxury Room" class="offer-image">
+                    <div class="offer-content">
+                        <h2>Luxury Room Flash Sale</h2>
+                        <p class="offer-price">
+                            <span class="original-price">₹12,000</span>
+                            <span class="discounted-price">₹8,400</span>
+                        </p>
+                        <p class="offer-saving">Save 30%</p>
+                        <p class="offer-expires">Ends in: <span class="countdown" data-hours="24">24:00:00</span></p>
+                        <button class="btn-book-now">Book Now</button>
+                    </div>
+                </div>
+
+                <div class="offer-card weekend-special">
+                    <div class="offer-badge">Weekend Special</div>
+                    <img src="../assets/royal room.jpg" alt="Royal Room" class="offer-image">
+                    <div class="offer-content">
+                        <h2>Royal Room Weekend Package</h2>
+                        <p class="offer-price">
+                            <span class="original-price">₹15,000</span>
+                            <span class="discounted-price">₹11,250</span>
+                        </p>
+                        <p class="offer-saving">Save 25%</p>
+                        <p class="offer-includes">Includes: Breakfast & Spa Access</p>
+                        <button class="btn-book-now">Book Now</button>
+                    </div>
+                </div>
+
+                <div class="offer-card early-bird">
+                    <div class="offer-badge">Early Bird</div>
+                    <img src="../assets/suite.jpg" alt="Suite Room" class="offer-image">
+                    <div class="offer-content">
+                        <h2>Suite Early Bird Offer</h2>
+                        <p class="offer-price">
+                            <span class="original-price">₹18,000</span>
+                            <span class="discounted-price">₹14,400</span>
+                        </p>
+                        <p class="offer-saving">Save 20%</p>
+                        <p class="offer-conditions">Book 30 days in advance</p>
+                        <button class="btn-book-now">Book Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function updateCountdown() {
+            const countdowns = document.querySelectorAll('.countdown');
+            countdowns.forEach(countdown => {
+                let timeLeft = countdown.textContent.split(':');
+                let hours = parseInt(timeLeft[0]);
+                let minutes = parseInt(timeLeft[1]);
+                let seconds = parseInt(timeLeft[2]);
+
+                if (seconds > 0) {
+                    seconds--;
+                } else {
+                    seconds = 59;
+                    if (minutes > 0) {
+                        minutes--;
+                    } else {
+                        minutes = 59;
+                        if (hours > 0) {
+                            hours--;
+                        }
+                    }
+                }
+
+                countdown.textContent = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            });
+        }
+
+        setInterval(updateCountdown, 1000);
+
+        document.querySelectorAll('.btn-book-now').forEach(button => {
+            button.addEventListener('click', () => {
+                window.location.href = 'rooms.html';
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Smart Stay</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/settings.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="../index.html" class="nav-brand">Smart Stay</a>
+        <div class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="feedback.html">Feedback</a>
+            <a href="settings.html" class="active">Settings</a>
+            <a href="signin.html">Sign In</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Settings Container -->
+        <div class="settings-container bg-gradient-settings">
+        <div class="settings-card">
+            <h2 class="settings-title">Settings</h2>
+
+            <!-- Profile Update -->
+            <div class="settings-section">
+                <label class="settings-label">Username</label>
+                <input type="text" class="input-field" id="username" placeholder="Enter your name">
+            </div>
+
+            <!-- Change Password -->
+            <div class="settings-section">
+                <label class="settings-label">Change Password</label>
+                <input type="password" class="input-field" id="currentPassword" placeholder="Current Password">
+                <input type="password" class="input-field" id="newPassword" placeholder="New Password">
+                <input type="password" class="input-field" id="confirmPassword" placeholder="Confirm New Password">
+            </div>
+
+            <!-- Theme Toggle -->
+            <div class="settings-section">
+                <label class="settings-label">Theme</label>
+                <button id="themeToggle" class="btn-blue">Switch to Dark Mode</button>
+            </div>
+
+            <!-- Save and Logout Buttons -->
+            <button id="saveButton" class="btn-green">Save Changes</button>
+            <button id="logoutButton" class="btn-red">Logout</button>
+        </div>
+    </div>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        let currentTheme = 'light';
+
+        themeToggle.addEventListener('click', () => {
+            currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+            themeToggle.textContent = `Switch to ${currentTheme === 'light' ? 'Dark' : 'Light'} Mode`;
+            // Add theme switching logic here
+        });
+
+        // Save Changes
+        document.getElementById('saveButton').addEventListener('click', () => {
+            const username = document.getElementById('username').value;
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (newPassword !== confirmPassword) {
+                alert('New password and confirm password do not match!');
+                return;
+            }
+
+            // Save logic would go here
+            alert('Changes saved successfully!');
+        });
+
+        // Logout
+        document.getElementById('logoutButton').addEventListener('click', () => {
+            localStorage.clear();
+            window.location.href = '../index.html';
+        });
+
+        // Load saved username if exists
+        const savedUsername = localStorage.getItem('username');
+        if (savedUsername) {
+            document.getElementById('username').value = savedUsername;
+        }
+    </script>
+</body>
+</html>

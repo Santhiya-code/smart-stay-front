@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Stay - Book Your Room</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/booking.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="../index.html" class="nav-brand">Smart Stay</a>
+        <div class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="offers.html">Offers</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="feedback.html">Feedback</a>
+            <a href="settings.html">Settings</a>
+            <a href="signin.html">Sign In</a>
+        </div>
+    </nav>
+
+    <div class="booking-page">
+        <h1 class="booking-title">Complete Your Reservation</h1>
+
+        <!-- Room Summary -->
+        <div class="room-summary">
+            <img src="../assets/deluxeImg.jpg" alt="Room Image" id="roomImage">
+            <div class="summary-details">
+                <h2 id="roomName">Deluxe Room</h2>
+                <p class="location">Chennai</p>
+                <div class="price-info">
+                    <span class="price">₹6300</span>
+                    <span class="taxes">+ ₹756 taxes per night</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Booking Form -->
+        <div class="booking-form-container">
+            <form id="bookingForm" class="booking-form">
+                <!-- Guest Information -->
+                <div class="form-section">
+                    <h3>Guest Information</h3>
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" name="fullName" required>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stay Details -->
+                <div class="form-section">
+                    <h3>Stay Details</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="checkin">Check-in Date</label>
+                            <input type="date" id="checkin" name="checkin" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="checkout">Check-out Date</label>
+                            <input type="date" id="checkout" name="checkout" required>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="adults">Adults</label>
+                            <select id="adults" name="adults" required>
+                                <option value="1">1 Adult</option>
+                                <option value="2">2 Adults</option>
+                                <option value="3">3 Adults</option>
+                                <option value="4">4 Adults</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="children">Children</label>
+                            <select id="children" name="children">
+                                <option value="0">No Children</option>
+                                <option value="1">1 Child</option>
+                                <option value="2">2 Children</option>
+                                <option value="3">3 Children</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Special Requests -->
+                <div class="form-section">
+                    <h3>Special Requests</h3>
+                    <div class="form-group">
+                        <label for="requests">Additional Requests (Optional)</label>
+                        <textarea id="requests" name="requests" rows="3" placeholder="Let us know if you have any special requirements..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Price Summary -->
+                <div class="price-summary">
+                    <h3>Price Summary</h3>
+                    <div class="price-details">
+                        <div class="price-row">
+                            <span>Room Charges</span>
+                            <span id="roomCharges">₹6300</span>
+                        </div>
+                        <div class="price-row">
+                            <span>Taxes & Fees</span>
+                            <span id="taxesAndFees">₹756</span>
+                        </div>
+                        <div class="price-row total">
+                            <span>Total Amount</span>
+                            <span id="totalAmount">₹7056</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-booking">Confirm Booking</button>
+                <p class="booking-note">By clicking "Confirm Booking", you agree to our terms and conditions.</p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Set minimum date for check-in to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('checkin').min = today;
+
+        // Update check-out minimum date when check-in is selected
+        document.getElementById('checkin').addEventListener('change', function() {
+            document.getElementById('checkout').min = this.value;
+        });
+
+        // Get room type from URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const roomType = urlParams.get('room');
+
+        // Update room details based on room type
+        if (roomType === 'superior') {
+            document.getElementById('roomImage').src = '../assets/suite.jpg';
+            document.getElementById('roomName').textContent = 'Superior Room';
+            document.getElementById('roomCharges').textContent = '₹6650';
+            document.getElementById('taxesAndFees').textContent = '₹798';
+            document.getElementById('totalAmount').textContent = '₹7448';
+        }
+
+        // Form submission
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your booking! A confirmation will be sent to your email shortly.');
+            window.location.href = 'dashboard.html';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Stay - Rooms</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="../index.html" class="nav-brand">Smart Stay</a>
+        <div class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="rooms.html" class="active">Rooms</a>
+            <a href="offers.html">Offers</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="feedback.html">Feedback</a>
+            <a href="settings.html">Settings</a>
+            <a href="signin.html">Sign In</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="rooms-container">
+        <div class="room-card">
+            <img src="../assets/deluxeImg.jpg" alt="Coastal Breeze Hotel">
+            <div class="room-info">
+                <div class="room-header">
+                    <h3>Coastal Breeze Hotel</h3>
+                    <button class="details-btn" onclick="toggleDetails('room1')">View details</button>
+                </div>
+                <p class="room-location">Chennai</p>
+                <p class="room-note">Only 5 rooms left on our site</p>
+                <p class="room-price">₹6300 <span class="room-taxes">+ ₹756 taxes</span></p>
+                <div class="room-details" id="room1">
+                    <div class="room-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Room Type</th>
+                                    <th>Guests</th>
+                                    <th>Today's Price</th>
+                                    <th>Your Choices</th>
+                                    <th>Select Rooms</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Deluxe Room</td>
+                                    <td>2 Guests</td>
+                                    <td>₹6300 + ₹756 taxes</td>
+                                    <td>Breakfast Included, Free Cancellation</td>
+                                    <td>
+                                        <div class="booking-actions">
+                                            <select class="room-select">
+                                                <option value="1">1</option>
+                                                <option value="2">2</option>
+                                                <option value="3">3</option>
+                                            </select>
+                                            <button class="book-btn" onclick="location.href='booking.html?room=deluxe'">Book Now</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="room-card">
+            <img src="../assets/suite.jpg" alt="Superior Room">
+            <div class="room-info">
+                <div class="room-header">
+                    <h3>Superior Room</h3>
+                    <button class="details-btn" onclick="toggleDetails('room2')">View details</button>
+                </div>
+                <p class="room-location">Chennai</p>
+                <p class="room-note">Only 3 rooms left</p>
+                <p class="room-price">₹6650 <span class="room-taxes">+ ₹798 taxes</span></p>
+                <div class="room-details" id="room2">
+                    <div class="room-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Room Type</th>
+                                    <th>Guests</th>
+                                    <th>Today's Price</th>
+                                    <th>Your Choices</th>
+                                    <th>Select Rooms</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Superior Room</td>
+                                    <td>2 Guests</td>
+                                    <td>₹6650 + ₹798 taxes</td>
+                                    <td>Breakfast Included, Free Cancellation</td>
+                                    <td>
+                                        <div class="booking-actions">
+                                            <select class="room-select">
+                                                <option value="1">1</option>
+                                                <option value="2">2</option>
+                                                <option value="3">3</option>
+                                            </select>
+                                            <button class="book-btn" onclick="location.href='booking.html?room=superior'">Book Now</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+                                       
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+    </main>
+    
+    <script>
+        function toggleDetails(roomId) {
+            const details = document.getElementById(roomId);
+            const btn = details.parentElement.querySelector('.details-btn');
+            if (details.style.display === 'none' || !details.style.display) {
+                details.style.display = 'block';
+                btn.textContent = 'Hide details';
+            } else {
+                details.style.display = 'none';
+                btn.textContent = 'View details';
+            }
+        }
+    </script>
+</body>
+</html>
